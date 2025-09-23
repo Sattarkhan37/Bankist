@@ -75,5 +75,23 @@ const displayMovements = () => {
     containerMovements.insertAdjacentHTML('afterbegin', html);
   });
 };
+const calcPrintBalance = movements => {
+  const balance = movements.reduce((acc, mov) => acc + mov, 0);
+  labelBalance.textContent = `${balance}€`;
+};
+
+calcPrintBalance(account1.movements);
+
 // console.log(account1.movements[2]);
 displayMovements(account1);
+const createUserName = function (accs) {
+  accs.forEach(acc => {
+    acc.userNameee = acc.owner
+      .toLowerCase()
+      .split(' ')
+      .map(name => name[0])
+      .join('');
+  });
+};
+createUserName(accounts);
+console.log(accounts);
